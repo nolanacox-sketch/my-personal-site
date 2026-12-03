@@ -8,7 +8,6 @@
   --deep-ocean: #1B4B5A;
   --sandal-orange: #D98E52;
   --sunrise-gold: #F2B872;
-  --royal-blue: #4169E1;
 
   --gradient-sunrise: linear-gradient(90deg, var(--sandal-orange), var(--sunrise-gold));
 
@@ -129,7 +128,7 @@ img {
   left: 0;
   right: 0;
   z-index: 100;
-  background: var(--royal-blue);
+  background: var(--ocean-jade);
   box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
 }
 
