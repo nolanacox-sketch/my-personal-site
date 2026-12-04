@@ -393,3 +393,35 @@ img { max-width: 100%; display: block; }
 /* ===== Selective bolding for skimmability ===== */
 .about-text strong, .lead-card strong, .ai-card strong, .role-body strong { color: var(--ocean-jade); font-weight: 700; }
 .role-edu .role-body strong { color: var(--deep-ocean); }
+
+/* ===== Tightening pass: less scrolling ===== */
+h2 { font-size: clamp(1.7rem, 3vw, 2.3rem); }
+.section { padding: 4em 1.5em; }
+#about { padding-top: 3em; }
+.section-head { max-width: none; margin-bottom: 1.6em; }
+.section-head p { max-width: 640px; margin-bottom: 0; }
+.eyebrow { margin-bottom: .6em; }
+.hero { padding: 7em 1.5em 7.5em; }
+.stats { margin-top: -3.8em; }
+.stat { padding: 1.3em 1.1em; }
+.lead-card { padding: 1.4em 1.3em; }
+.lead-icon { width: 40px; height: 40px; margin-bottom: .7em; font-size: 1.2rem; }
+.ai-card { padding: 1.5em 1.6em; }
+.ai-card .lead-icon { margin-bottom: .7em; }
+.timeline { gap: 1em; }
+.role summary { padding: 1.1em 3.2em 1.1em 1.5em; gap: .15em; }
+.role-company { font-size: 1.35rem; }
+.role-chip { margin-top: .4em; }
+.role-body { padding: 0 1.5em 1.3em; }
+.highlights li { padding: .7em 0 .7em 2.2em; }
+.highlights li::before { top: .7em; }
+.photo-item { margin-bottom: 1em; }
+.leader-strip { padding: .8em 1.3em; }
+.footer { padding: 1.5em; }
+@media (max-width: 900px) {
+  .hero { padding: 7em 1.5em 7em; }
+  .section { padding: 3.5em 1.3em; }
+}
+@media (max-width: 640px) {
+  .hero { padding-top: 10.5em; }
+}
