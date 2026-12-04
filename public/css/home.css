@@ -389,3 +389,7 @@ img { max-width: 100%; display: block; }
 @media (max-width: 900px) { .ai-grid { grid-template-columns: 1fr; } }
 
 #about { padding-top: 4.5em; }
+
+/* ===== Selective bolding for skimmability ===== */
+.about-text strong, .lead-card strong, .ai-card strong, .role-body strong { color: var(--ocean-jade); font-weight: 700; }
+.role-edu .role-body strong { color: var(--deep-ocean); }
