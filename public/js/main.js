@@ -22,25 +22,68 @@
   requestAnimationFrame(tick);
 })();
 
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
 // Footer year
 document.getElementById('year').textContent = new Date().getFullYear();
 
-// Fade-in-up sections as they scroll into view
-const revealTargets = document.querySelectorAll('.fade-in-up');
+// Nav shadow once the page scrolls
+const navbar = document.getElementById('navbar');
+function onScroll() {
+  navbar.classList.toggle('is-scrolled', window.scrollY > 10);
+}
+window.addEventListener('scroll', onScroll, { passive: true });
+onScroll();
 
+// Highlight the nav link for the section currently in view
+const navLinks = Array.from(document.querySelectorAll('.navbar-links a[href^="#"]:not(.nav-cta)'));
+const spyTargets = navLinks
+  .map((link) => document.querySelector(link.getAttribute('href')))
+  .filter(Boolean);
+
+const spyObserver = new IntersectionObserver(
+  (entries) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      navLinks.forEach((link) => {
+        link.classList.toggle('is-active', link.getAttribute('href') === '#' + entry.target.id);
+      });
+    });
+  },
+  { rootMargin: '-45% 0px -50% 0px' }
+);
+spyTargets.forEach((target) => spyObserver.observe(target));
+
+// Count-up for the stat numbers
+function countUp(el) {
+  const target = Number(el.dataset.count);
+  if (reduceMotion || !target) return;
+  const duration = 1100;
+  const start = performance.now();
+  el.textContent = '0';
+  function step(now) {
+    const progress = Math.min((now - start) / duration, 1);
+    const eased = 1 - Math.pow(1 - progress, 3);
+    el.textContent = Math.round(target * eased);
+    if (progress < 1) requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+}
+
+// Reveal elements as they scroll into view
 const revealObserver = new IntersectionObserver(
   (entries) => {
     entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('is-visible');
-        revealObserver.unobserve(entry.target);
-      }
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add('is-visible');
+      entry.target.querySelectorAll('[data-count]').forEach(countUp);
+      revealObserver.unobserve(entry.target);
     });
   },
   { threshold: 0.15 }
 );
 
-revealTargets.forEach((target) => revealObserver.observe(target));
+document.querySelectorAll('.reveal').forEach((target) => revealObserver.observe(target));
 
 // Lightbox for photo gallery
 const lightbox = document.getElementById('lightbox');
