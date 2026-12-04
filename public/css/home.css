@@ -353,8 +353,8 @@ img { max-width: 100%; display: block; }
 
 /* ===== 2nd-line leader emphasis ===== */
 .leader-strip {
-  display: flex; align-items: center; gap: 1em 1.4em; flex-wrap: wrap;
-  margin: -.6em 0 2.2em; padding: 1em 1.4em; border-radius: var(--radius);
+  display: flex; align-items: center; justify-content: center; gap: 1em 1.4em; flex-wrap: wrap;
+  max-width: 1120px; margin: 1.1em auto 0; padding: 1em 1.4em; border-radius: var(--radius);
   background: var(--ocean-jade); color: var(--sand-cream); box-shadow: var(--shadow);
 }
 .leader-strip-label { font-family: var(--font-display); font-weight: 600; font-size: 1.15rem; }
@@ -387,3 +387,5 @@ img { max-width: 100%; display: block; }
 .ai-card h3 { color: var(--ocean-jade); font-size: 1.35rem; }
 .ai-card p { margin: 0; color: rgba(46, 42, 36, .85); }
 @media (max-width: 900px) { .ai-grid { grid-template-columns: 1fr; } }
+
+#about { padding-top: 4.5em; }
